@@ -226,3 +226,20 @@ console.log(all("SELECT * FROM Usuarios"));
 
 // 3. Buscar un producto por ID
 console.log(get("SELECT * FROM Usuarios WHERE ID = ?", [1]));
+
+// *> initDB.js
+// const db = require("./Conexion")
+// const { all, get, run } = require("./Consultas")
+
+// run(
+//     `CREATE TABLE IF NOT EXISTS Usuarios(
+//     ID INTEGER PRIMARY KEY,
+//     Nombre TEXT,
+//     EMAIL TEXT UNIQUE
+//     )`
+// )
+//     .then(()=>{
+//         console.log("¡Tabla usuarios creada con exito! (si no existia)")
+//     }).catch((error)=>{
+//         console.log("Ha ocurrido un error :C ", error.message)
+//     })
