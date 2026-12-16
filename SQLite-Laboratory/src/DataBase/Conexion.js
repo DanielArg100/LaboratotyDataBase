@@ -17,4 +17,5 @@ const db = new SQLite3.Database(ubicacion_DB, (error) => {
   }
 });
 
+
 module.exports = db;
