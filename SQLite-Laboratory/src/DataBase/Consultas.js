@@ -19,7 +19,8 @@ function get(sql, params = []) {
     db.get(sql, params, (error, fila) => {
       if (error) {
         reject(error);
-      } else {
+      }
+      else {
         resolve(fila);
       }
     });

@@ -15,7 +15,7 @@ async function initDb() {
         Email TEXT UNIQUE
         )`);
 
-  const resultado = await get(`SELECT COUNT(*) AS cantidad FROM Produtos`);
+  const resultado = await get(`SELECT COUNT(*) AS cantidad FROM Productos`);
 
   try {
     if (resultado.cantidad === 0) {
