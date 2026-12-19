@@ -1,45 +1,103 @@
 const { initDb } = require("./DataBase/InitDB");
 const db = require("./DataBase/Conexion");
 const { run, all, get } = require("./DataBase/Consultas");
+const {
+  listarProductos,
+  buscarProductoPorId,
+  crearProducto,
+  actualizarProducto,
+  eliminarProducto,
+} = require("./Services/ProductosService");
 
-async function cerrarConexion() {
-  return new Promise((resolve,reject) => {
+// async function cerrarConexion() {
+//   return new Promise((resolve, reject) => {
+//     db.close((error) => {
+//       if (error) {
+//         reject(error);
+//       } else {
+//         resolve();
+//       }
+//     });
+//   });
+// }
 
-    db.close((error)=>{
+// async function all2Tablas(Nombre1, Nombre2) {
+//   return Promise.all([
+//     all(`SELECT * FROM ${Nombre1}`),
+//     all(`SELECT * FROM ${Nombre2}`),
+//   ]);
+// }
+
+// const resultado = await Promise.all([all("SELECT * FROM Usuarios"), all("SELECT * FROM Productos")])
+// console.log("\n\n\n",resultado[1][0],"\n\n\n")
+
+// async function Main() {
+//   try {
+//     await initDb();
+
+//     console.log("¡Inicialización terminada correctamente! 🗿");
+//   } catch (error) {
+//     console.log("Ha ocurrido un error 💀: ", error.message);
+//     throw error;
+//   } finally {
+//     cerrarConexion()
+//       .then(() => {
+//         console.log("Base de datos cerrada correctamente");
+//       })
+//       .catch((error) => {
+//         console.log(
+//           "Ha ocurrido un error durante el cierre de la DB: ",
+//           error.message,
+//         );
+//       });
+//   }
+// }
+
+function cerrarConexion() {
+  return new Promise((resolve, reject) => {
+    db.close((error) => {
       if (error) {
         reject(error);
       } else {
         resolve();
       }
-    })
-  })
-}
-
-async function all2Tablas(Nombre1, Nombre2) {
-    return Promise.all([all(`SELECT * FROM ${Nombre1}`), all(`SELECT * FROM ${Nombre2}`)])
+    });
+  });
 }
 
 async function main() {
+  try {
+    let productos = await listarProductos();
+    console.log(productos);
 
-    // const resultado = await Promise.all([all("SELECT * FROM Usuarios"), all("SELECT * FROM Productos")])
-    // console.log("\n\n\n",resultado[1][0],"\n\n\n")
+    const { lastID } = await crearProducto("Cámara", 9500, 1);
+
+    const producto = await buscarProductoPorId(lastID);
+    console.log("Nuevo producto: ", producto);
+
+    await actualizarProducto(lastID, undefined, undefined, 0);
+
+    productos = await listarProductos();
+    console.log(productos);
+
+    await eliminarProducto(lastID);
+
+    productos = await listarProductos();
+    console.log(productos);
+  } catch (error) {
+    console.error("🧯🔥 Ha ocurrido un error: ", error.message);
+    throw error;
+  } finally {
     try {
-        await initDb();
-        console.log("¡Inicialización terminada correctamente! 🗿")
+      await cerrarConexion();
+      console.log("¡Conexión con la DB cerrada con exito!");
     } catch (error) {
-        console.log("Ha ocurrido un error 💀: ", error.message);
-        throw error;
-    } finally {
-        cerrarConexion().then(()=>{
-            console.log("Base de datos cerrada correctamente")
-        }).catch((error)=>{
-            console.log("Ha ocurrido un error durante el cierre de la DB: ", error.message)
-        })
+      console.log("Error a la hora de cerrar la DB: ", error.message);
     }
-
+  }
 }
 
-main()
+main();
 
 // function obtenerProductos() {
 //   return all("SELECT * FROm Productos");

@@ -17,7 +17,6 @@ async function initDb() {
 
   const resultado = await get(`SELECT COUNT(*) AS cantidad FROM Productos`);
 
-  try {
     if (resultado.cantidad === 0) {
       const insercion = await run(
         `INSERT INTO Productos (Nombre, Precio, Stock) VALUES (?,?,?),(?,?,?),(?,?,?)`,
@@ -28,10 +27,6 @@ async function initDb() {
         insercion.changes,
       );
     }
-  } catch (error) {
-    console.log("Error al inicializarse la base de datos: ", error.message);
-    throw error;
-  }
 }
 
 module.exports = { initDb };
